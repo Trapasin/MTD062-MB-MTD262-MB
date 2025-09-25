@@ -1,0 +1,213 @@
+{
+  "device": "MTD062-MB / MTD262-MB",
+  "protocol": "Modbus RTU over RS-485",
+  "defaults": {
+    "baud": 9600,
+    "data_bits": 8,
+    "parity": "none",
+    "stop_bits": 2,
+    "slave_id": 1
+  },
+  "input_registers": [
+    {
+      "addr_hex": "0x0000",
+      "plc_addr": "30001",
+      "name": "presence_state",
+      "range": "0|1",
+      "resolution": "1",
+      "unit": "",
+      "notes": "0=нет, 1=есть"
+    },
+    {
+      "addr_hex": "0x0001",
+      "plc_addr": "30002",
+      "name": "illuminance",
+      "range": "0..2550",
+      "resolution": "0.1",
+      "unit": "Lux",
+      "notes": "значение*0.1 → Lux"
+    },
+    {
+      "addr_hex": "0x0002",
+      "plc_addr": "30003",
+      "name": "target_distance",
+      "range": "0..1000",
+      "resolution": "0.01",
+      "unit": "m",
+      "notes": "значение*0.01 → метры"
+    },
+    {
+      "addr_hex": "0x0003",
+      "plc_addr": "30004",
+      "name": "device_state",
+      "range": "0..6",
+      "resolution": "1",
+      "unit": "",
+      "notes": "коды: 0..6"
+    },
+    {
+      "addr_hex": "0x0004",
+      "plc_addr": "30005",
+      "name": "app_version_hi",
+      "range": "—",
+      "resolution": "—",
+      "unit": "",
+      "notes": "старшая часть версии"
+    },
+    {
+      "addr_hex": "0x0005",
+      "plc_addr": "30006",
+      "name": "app_version_lo",
+      "range": "—",
+      "resolution": "—",
+      "unit": "",
+      "notes": "младшая часть версии"
+    },
+    {
+      "addr_hex": "0x0006",
+      "plc_addr": "30007",
+      "name": "radar_version_hi",
+      "range": "—",
+      "resolution": "—",
+      "unit": "",
+      "notes": "старшая часть версии"
+    },
+    {
+      "addr_hex": "0x0007",
+      "plc_addr": "30008",
+      "name": "radar_version_lo",
+      "range": "—",
+      "resolution": "—",
+      "unit": "",
+      "notes": "младшая часть версии"
+    }
+  ],
+  "holding_registers": [
+    {
+      "addr_hex": "0x0000",
+      "plc_addr": "40001",
+      "name": "range_max",
+      "range": "0.6..10.0",
+      "resolution": "0.01",
+      "unit": "m",
+      "default": "6.00"
+    },
+    {
+      "addr_hex": "0x0001",
+      "plc_addr": "40002",
+      "name": "dead_zone",
+      "range": "0..10.0",
+      "resolution": "0.01",
+      "unit": "m",
+      "default": "0.60"
+    },
+    {
+      "addr_hex": "0x0002",
+      "plc_addr": "40003",
+      "name": "entry_filter",
+      "range": "0..5.0",
+      "resolution": "0.01",
+      "unit": "s",
+      "default": "0.10"
+    },
+    {
+      "addr_hex": "0x0003",
+      "plc_addr": "40004",
+      "name": "exit_delay",
+      "range": "5..1500",
+      "resolution": "1",
+      "unit": "s",
+      "default": "30"
+    },
+    {
+      "addr_hex": "0x0004",
+      "plc_addr": "40005",
+      "name": "trigger_sensitivity",
+      "range": "1..9",
+      "resolution": "1",
+      "unit": "",
+      "default": "7"
+    },
+    {
+      "addr_hex": "0x0005",
+      "plc_addr": "40006",
+      "name": "hold_sensitivity",
+      "range": "1..9",
+      "resolution": "1",
+      "unit": "",
+      "default": "7"
+    },
+    {
+      "addr_hex": "0x0006",
+      "plc_addr": "40007",
+      "name": "inward_shift",
+      "range": "0..10.0",
+      "resolution": "0.01",
+      "unit": "m",
+      "default": "0.60"
+    },
+    {
+      "addr_hex": "0x0007",
+      "plc_addr": "40008",
+      "name": "modbus_id",
+      "range": "1..247",
+      "resolution": "1",
+      "unit": "",
+      "default": "1"
+    },
+    {
+      "addr_hex": "0x0008",
+      "plc_addr": "40009",
+      "name": "baud_rate",
+      "range": "1200..57600",
+      "resolution": "1",
+      "unit": "baud",
+      "default": "9600"
+    },
+    {
+      "addr_hex": "0x0009",
+      "plc_addr": "40010",
+      "name": "parity",
+      "range": "0=None,1=Odd,2=Even",
+      "resolution": "1",
+      "unit": "",
+      "default": "0"
+    },
+    {
+      "addr_hex": "0x000A",
+      "plc_addr": "40011",
+      "name": "auto_report",
+      "range": "1=on,2=off",
+      "resolution": "1",
+      "unit": "",
+      "default": "2"
+    },
+    {
+      "addr_hex": "0x000B",
+      "plc_addr": "40012",
+      "name": "lux_threshold",
+      "range": "0..4200 (→0..420.0 lx)",
+      "resolution": "0.1",
+      "unit": "Lux",
+      "default": "0"
+    },
+    {
+      "addr_hex": "0x000C",
+      "plc_addr": "40013",
+      "name": "report_interval",
+      "range": "1..36000",
+      "resolution": "1",
+      "unit": "s",
+      "default": "0"
+    },
+    {
+      "addr_hex": "0x000D",
+      "plc_addr": "40014",
+      "name": "mac_id",
+      "range": "—",
+      "resolution": "—",
+      "unit": "",
+      "default": "—"
+    }
+  ]
+}

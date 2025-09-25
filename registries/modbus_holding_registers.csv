@@ -1,0 +1,15 @@
+addr_hex,plc_addr,name,range,resolution,unit,default
+0x0000,40001,range_max,0.6..10.0,0.01,m,6.00
+0x0001,40002,dead_zone,0..10.0,0.01,m,0.60
+0x0002,40003,entry_filter,0..5.0,0.01,s,0.10
+0x0003,40004,exit_delay,5..1500,1,s,30
+0x0004,40005,trigger_sensitivity,1..9,1,,7
+0x0005,40006,hold_sensitivity,1..9,1,,7
+0x0006,40007,inward_shift,0..10.0,0.01,m,0.60
+0x0007,40008,modbus_id,1..247,1,,1
+0x0008,40009,baud_rate,1200..57600,1,baud,9600
+0x0009,40010,parity,"0=None,1=Odd,2=Even",1,,0
+0x000A,40011,auto_report,"1=on,2=off",1,,2
+0x000B,40012,lux_threshold,0..4200 (→0..420.0 lx),0.1,Lux,0
+0x000C,40013,report_interval,1..36000,1,s,0
+0x000D,40014,mac_id,—,—,,—

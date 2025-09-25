@@ -1,0 +1,9 @@
+addr_hex,plc_addr,name,range,resolution,unit,notes
+0x0000,30001,presence_state,0|1,1,,"0=нет, 1=есть"
+0x0001,30002,illuminance,0..2550,0.1,Lux,значение*0.1 → Lux
+0x0002,30003,target_distance,0..1000,0.01,m,значение*0.01 → метры
+0x0003,30004,device_state,0..6,1,,коды: 0..6
+0x0004,30005,app_version_hi,—,—,,старшая часть версии
+0x0005,30006,app_version_lo,—,—,,младшая часть версии
+0x0006,30007,radar_version_hi,—,—,,старшая часть версии
+0x0007,30008,radar_version_lo,—,—,,младшая часть версии

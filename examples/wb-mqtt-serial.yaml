@@ -1,0 +1,76 @@
+# examples/wb-mqtt-serial.yaml
+# Внимание: пример для наглядности (PLC-адреса 300xx/400xx). Для реальной установки используйте JSON (см. рядом).
+
+devices:
+  - name: mtd262_mb_1
+    id: mtd262_1
+    protocol: modbus
+    serial_port: /dev/ttyRS485-1
+    baud_rate: 9600
+    data_bits: 8
+    parity: none
+    stop_bits: 2
+    slave_id: 1
+
+    # Чтение Input Registers
+    channels:
+      - name: presence
+        type: value
+        read_register: 30001    # 0x0000, 0/1
+      - name: illuminance_lux
+        type: value
+        read_register: 30002    # 0x0001, scale 0.1 → Lux
+        scale: 0.1
+      - name: distance_m
+        type: value
+        read_register: 30003    # 0x0002, scale 0.01 → m
+        scale: 0.01
+      - name: device_state
+        type: value
+        read_register: 30004    # 0x0003
+
+    # Запись Holding Registers (в примере — через write_register с масштабом)
+      - name: range_max_m
+        type: value
+        write_register: 40001   # 0x0000, scale 100
+        scale: 0.01
+      - name: dead_zone_m
+        type: value
+        write_register: 40002   # 0x0001
+        scale: 0.01
+      - name: entry_filter_s
+        type: value
+        write_register: 40003   # 0x0002
+        scale: 0.01
+      - name: exit_delay_s
+        type: value
+        write_register: 40004   # 0x0003
+      - name: trigger_sensitivity
+        type: value
+        write_register: 40005   # 0x0004
+      - name: hold_sensitivity
+        type: value
+        write_register: 40006   # 0x0005
+      - name: inward_shift_m
+        type: value
+        write_register: 40007   # 0x0006
+        scale: 0.01
+      - name: modbus_id
+        type: value
+        write_register: 40008   # 0x0007
+      - name: baud_rate
+        type: value
+        write_register: 40009   # 0x0008
+      - name: parity_mode
+        type: value
+        write_register: 40010   # 0x0009 (0=None,1=Odd,2=Even)
+      - name: auto_report
+        type: value
+        write_register: 40011   # 0x000A (1=on,2=off)
+      - name: lux_threshold
+        type: value
+        write_register: 40012   # 0x000B
+        scale: 0.1
+      - name: report_interval_s
+        type: value
+        write_register: 40013   # 0x000C

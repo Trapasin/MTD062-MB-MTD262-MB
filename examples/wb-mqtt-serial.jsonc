@@ -1,0 +1,43 @@
+// examples/wb-mqtt-serial.jsonc
+// JSONC с комментариями. В проде используйте .json без комментариев.
+// Адреса регистров в примере — 0-базовые: address=0 ↔ 0x0000 (PLC 40001/30001).
+
+{
+  "ports": [
+    {
+      "path": "/dev/ttyRS485-1",
+      "baud_rate": 9600,
+      "parity": "N",
+      "stop_bits": 2,
+      "data_bits": 8,
+      "devices": [
+        {
+          "slave_id": 1,
+          "name": "mtd262_mb_1",
+          "poll_interval": 500,
+          "channels": [
+            { "name": "presence", "reg_type": "input", "address": 0, "type": "switch", "format": "u16" },
+            { "name": "illuminance_lux", "reg_type": "input", "address": 1, "type": "value", "format": "u16", "scale": 0.1, "units": "lx" },
+            { "name": "distance_m", "reg_type": "input", "address": 2, "type": "value", "format": "u16", "scale": 0.01, "units": "m" },
+            { "name": "device_state", "reg_type": "input", "address": 3, "type": "value", "format": "u16" },
+
+            // Writable Holding
+            { "name": "range_max_m", "reg_type": "holding", "address": 0, "type": "value", "format": "u16", "scale": 0.01, "units": "m", "writable": true },
+            { "name": "dead_zone_m", "reg_type": "holding", "address": 1, "type": "value", "format": "u16", "scale": 0.01, "units": "m", "writable": true },
+            { "name": "entry_filter_s", "reg_type": "holding", "address": 2, "type": "value", "format": "u16", "scale": 0.01, "units": "s", "writable": true },
+            { "name": "exit_delay_s", "reg_type": "holding", "address": 3, "type": "value", "format": "u16", "units": "s", "writable": true },
+            { "name": "trigger_sensitivity", "reg_type": "holding", "address": 4, "type": "value", "format": "u16", "writable": true },
+            { "name": "hold_sensitivity", "reg_type": "holding", "address": 5, "type": "value", "format": "u16", "writable": true },
+            { "name": "inward_shift_m", "reg_type": "holding", "address": 6, "type": "value", "format": "u16", "scale": 0.01, "units": "m", "writable": true },
+            { "name": "modbus_id", "reg_type": "holding", "address": 7, "type": "value", "format": "u16", "writable": true },
+            { "name": "baud_rate", "reg_type": "holding", "address": 8, "type": "value", "format": "u16", "writable": true },
+            { "name": "parity_mode", "reg_type": "holding", "address": 9, "type": "value", "format": "u16", "writable": true },
+            { "name": "auto_report", "reg_type": "holding", "address": 10, "type": "value", "format": "u16", "writable": true },
+            { "name": "lux_threshold", "reg_type": "holding", "address": 11, "type": "value", "format": "u16", "scale": 0.1, "units": "lx", "writable": true },
+            { "name": "report_interval_s", "reg_type": "holding", "address": 12, "type": "value", "format": "u16", "units": "s", "writable": true }
+          ]
+        }
+      ]
+    }
+  ]
+}
